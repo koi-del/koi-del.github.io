@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f8f4e9">
+    <title>智慧小区实时目标检测 · 陈建的作品集</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <meta name="description" content="我负责把车辆识别和人员越界检测接入小区后端。多路视频同时进入时，解码和推理会互相等待。我的工作从调优模型，一直延伸到拆开处理过程和约定接口字段。">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top">
+      <div class="bar">
+        <a class="brand" href="index.html"><b>C<span>j</span>.</b><strong>陈建<small>CHEN JIAN</small></strong></a>
+        <nav aria-label="主导航">
+          <a class="" href="index.html">首页</a>
+          <a class="" href="about.html">关于</a>
+          <a class="" href="internships.html">实习</a>
+          <a class="" href="work.html" aria-current="location">作品</a>
+          <a class="" href="campus.html">荣誉</a>
+        </nav>
+        <a class="pill contactlink" href="contact.html">联系我</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="case" class="screen case">
+        <div class="inner content">
+          <a class="back" href="work.html">作品目录</a>
+          <div class="case-lead">
+            <figure>
+              <img src="assets/community.webp" alt="智慧小区实时目标检测概念配图" srcset="assets/community-640.webp 640w, assets/community.webp 1536w" sizes="(max-width: 720px) 90vw, 42vw" width="1536" height="1024" decoding="async">
+              <figcaption>场景概念图　/　计算机视觉</figcaption>
+            </figure>
+            <div class="case-copy">
+              <small class="eyeline">视觉项目　/　2025.09 — 2026.08</small>
+              <h1 class="page-title">让每一帧检测，<br>跟上小区的视频流。</h1>
+              <p class="role">核心开发 · 算法部署与后端对接</p>
+              <p>我负责把车辆识别和人员越界检测接入小区后端。多路视频同时进入时，解码和推理会互相等待。我的工作从调优模型，一直延伸到拆开处理过程和约定接口字段。</p>
+              <div class="chips">
+                <span>YOLOv8</span>
+                <span>Python</span>
+                <span>FastAPI / Flask</span>
+              </div>
+            </div>
+          </div>
+          <div class="measurement">
+            <div>
+              <small>项目结果</small>
+              <p>帧率反映单路视频处理速度。mAP@0.5 来自项目自建测试集。</p>
+            </div>
+            <div class="meters">
+              <div>
+                <b>30 FPS</b>
+                <small>单路视频处理帧率</small>
+              </div>
+              <div>
+                <b>93%</b>
+                <small>自建测试集 mAP@0.5</small>
+              </div>
+            </div>
+          </div>
+          <div class="subhead">
+            <h3>工作流程</h3>
+          </div>
+          <div class="process">
+            <article>
+              <small>01</small>
+              <h4>接收视频</h4>
+              <p>读取多路视频流，解码得到可处理的帧。</p>
+            </article>
+            <article>
+              <small>02</small>
+              <h4>独立推理</h4>
+              <p>让解码与模型推理分别执行。</p>
+            </article>
+            <article>
+              <small>03</small>
+              <h4>生成检测结果</h4>
+              <p>YOLOv8 输出目标位置和置信度。</p>
+            </article>
+            <article>
+              <small>04</small>
+              <h4>交给后端</h4>
+              <p>通过 Web API 传递约定的 JSON 字段。</p>
+            </article>
+          </div>
+          <div class="subhead">
+            <h3>实现手记</h3>
+          </div>
+          <div class="notes-grid">
+            <article>
+              <h4>先处理等待，再谈速度</h4>
+              <p>多路流的瓶颈出现在解码和推理同时争用资源的时候。我重构了推理脚本，让两个过程分开运行，单路视频的处理速度达到每秒 30 帧。</p>
+            </article>
+            <article>
+              <h4>让检测结果能被使用</h4>
+              <p>模型输出还要进入业务系统。我与后端一起确定边界框坐标和置信度等字段，并用 FastAPI / Flask 封装推理服务，让调用方可以直接读取结果。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

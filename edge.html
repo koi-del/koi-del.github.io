@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f8f4e9">
+    <title>RK3588 疲劳驾驶检测 · 陈建的作品集</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <meta name="description" content="车内光线变化时，单帧检测结果会跳动。我负责 RK3588 上的本地后端，把连续帧判断、预警日志和前端通知接在一起，让业务层能够决定何时发出提醒。">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top">
+      <div class="bar">
+        <a class="brand" href="index.html"><b>C<span>j</span>.</b><strong>陈建<small>CHEN JIAN</small></strong></a>
+        <nav aria-label="主导航">
+          <a class="" href="index.html">首页</a>
+          <a class="" href="about.html">关于</a>
+          <a class="" href="internships.html">实习</a>
+          <a class="" href="work.html" aria-current="location">作品</a>
+          <a class="" href="campus.html">荣誉</a>
+        </nav>
+        <a class="pill contactlink" href="contact.html">联系我</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="edge" class="screen case">
+        <div class="inner content">
+          <a class="back" href="work.html">作品目录</a>
+          <div class="case-lead">
+            <figure>
+              <img src="assets/edge.webp" alt="RK3588 疲劳驾驶检测概念配图" srcset="assets/edge-640.webp 640w, assets/edge.webp 1536w" sizes="(max-width: 720px) 90vw, 42vw" width="1536" height="1024" decoding="async">
+              <figcaption>场景概念图　/　边缘计算</figcaption>
+            </figure>
+            <div class="case-copy">
+              <small class="eyeline">边缘计算项目　/　2025.11 — 2026.07</small>
+              <h1 class="page-title">怎样把一串检测框，<br>变成一次有效预警？</h1>
+              <p class="role">核心后端开发 · 系统集成</p>
+              <p>车内光线变化时，单帧检测结果会跳动。我负责 RK3588 上的本地后端，把连续帧判断、预警日志和前端通知接在一起，让业务层能够决定何时发出提醒。</p>
+              <div class="chips">
+                <span>RK3588</span>
+                <span>Python</span>
+                <span>SQLite</span>
+                <span>HTTP Webhook</span>
+              </div>
+            </div>
+          </div>
+          <div class="measurement">
+            <div>
+              <small>项目结果</small>
+              <p>降幅来自项目记录。端到端延迟的起点为产生预警，终点为前端画面渲染。</p>
+            </div>
+            <div class="meters">
+              <div>
+                <b>40%</b>
+                <small>项目记录的业务误报率降幅</small>
+              </div>
+              <div>
+                <b>&lt;100 ms</b>
+                <small>预警产生至前端渲染的延迟</small>
+              </div>
+            </div>
+          </div>
+          <div class="subhead">
+            <h3>从输入到预警</h3>
+          </div>
+          <div class="process">
+            <article>
+              <small>01</small>
+              <h4>读取检测结果</h4>
+              <p>接收模型连续帧的置信度。</p>
+            </article>
+            <article>
+              <small>02</small>
+              <h4>更新状态</h4>
+              <p>用状态机综合判断，抑制检测框频闪引起的无效预警。</p>
+            </article>
+            <article>
+              <small>03</small>
+              <h4>异步通知</h4>
+              <p>通过 HTTP Webhook 将预警传给业务端。</p>
+            </article>
+            <article>
+              <small>04</small>
+              <h4>保留记录</h4>
+              <p>保存结构化预警日志和抓拍图像。</p>
+            </article>
+          </div>
+          <div class="subhead">
+            <h3>实现手记</h3>
+          </div>
+          <div class="notes-grid">
+            <article>
+              <h4>把防抖放在业务层</h4>
+              <p>我主导引入状态机，联合判断连续帧的置信度。这样，业务系统可以跟踪状态变化，减少单帧波动触发的无效报警。</p>
+            </article>
+            <article>
+              <h4>在设备端把链路走完</h4>
+              <p>我在 RK3588 上用 Python 实现 RESTful API，处理设备状态、预警日志和 SQLite 抓拍存储。通过优化序列化与推送，缩短预警从后端到前端的时间。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

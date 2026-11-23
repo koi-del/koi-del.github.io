@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f8f4e9">
+    <title>Homie AI 租赁工作台 · 陈建的作品集</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <meta name="description" content="我参与租赁工作台的联调。租客谈预算、经纪人约看房，一段对话会同时影响客户画像、回复和待办。我沿着这三条线，检查模型的判断有没有在业务记录里落对位置。">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top">
+      <div class="bar">
+        <a class="brand" href="index.html"><b>C<span>j</span>.</b><strong>陈建<small>CHEN JIAN</small></strong></a>
+        <nav aria-label="主导航">
+          <a class="" href="index.html">首页</a>
+          <a class="" href="about.html">关于</a>
+          <a class="" href="internships.html">实习</a>
+          <a class="" href="work.html" aria-current="location">作品</a>
+          <a class="" href="campus.html">荣誉</a>
+        </nav>
+        <a class="pill contactlink" href="contact.html">联系我</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="homie" class="screen case">
+        <div class="inner content">
+          <a class="back" href="work.html">作品目录</a>
+          <div class="case-lead">
+            <figure>
+              <img src="assets/homie.webp" alt="Homie AI 租赁工作台概念配图" srcset="assets/homie-640.webp 640w, assets/homie.webp 1536w" sizes="(max-width: 720px) 90vw, 42vw" width="1536" height="1024" decoding="async">
+              <figcaption>场景概念图　/　Agent 评测</figcaption>
+            </figure>
+            <div class="case-copy">
+              <small class="eyeline">实习实践　/　2026.07 — 2026.11</small>
+              <h1 class="page-title">一句租房回复，<br>要读懂多少上下文？</h1>
+              <p class="role">Homie AI · AI Agent 应用开发</p>
+              <p>我参与租赁工作台的联调。租客谈预算、经纪人约看房，一段对话会同时影响客户画像、回复和待办。我沿着这三条线，检查模型的判断有没有在业务记录里落对位置。</p>
+              <div class="chips">
+                <span>Profile Agent</span>
+                <span>Communication Agent</span>
+                <span>Prisma</span>
+              </div>
+            </div>
+          </div>
+          <div class="measurement">
+            <div>
+              <small>项目结果</small>
+              <p>以上两项均来自项目固定评测集。</p>
+            </div>
+            <div class="meters">
+              <div>
+                <b>93.7%</b>
+                <small>回复决策准确率</small>
+              </div>
+              <div>
+                <b>87.8%</b>
+                <small>自动回复正文准确率</small>
+              </div>
+            </div>
+          </div>
+          <div class="subhead">
+            <h3>工作流程</h3>
+          </div>
+          <div class="process">
+            <article>
+              <small>01</small>
+              <h4>读取对话</h4>
+              <p>保留租客在前几轮表达的预算和看房意向。</p>
+            </article>
+            <article>
+              <small>02</small>
+              <h4>核验画像</h4>
+              <p>回到原话，核对 Profile Agent 提取字段的依据。</p>
+            </article>
+            <article>
+              <small>03</small>
+              <h4>追踪执行</h4>
+              <p>比较回复决策、实际正文和关联待办。</p>
+            </article>
+            <article>
+              <small>04</small>
+              <h4>回归验证</h4>
+              <p>重放相同用例，分别检查策略与文字。</p>
+            </article>
+          </div>
+          <div class="subhead">
+            <h3>实现手记</h3>
+          </div>
+          <div class="notes-grid">
+            <article>
+              <h4>字段从哪里来</h4>
+              <p>租客没有明确给出的预算，模型有时也会填进画像。我把字段与对话原文对照，区分用户明确提供的信息和模型的推断，再排查是哪一轮上下文影响了提取。</p>
+            </article>
+            <article>
+              <h4>看房约定去了哪里</h4>
+              <p>我跟踪看房协商生成待办的过程，一直查到 Prisma 的创建与更新操作。遇到唯一约束冲突时，核对同一次协商关联了哪条记录，协助修正关联逻辑。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

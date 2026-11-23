@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f8f4e9">
+    <title>职业规划与人岗匹配 · 陈建的作品集</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <meta name="description" content="我用 Qwen-Agent 搭建职业规划系统后端，把一份 PDF 或 Word 简历转成可核对的技能与证书，再从一万条岗位描述里检索候选岗位，生成匹配分析与规划报告。">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top">
+      <div class="bar">
+        <a class="brand" href="index.html"><b>C<span>j</span>.</b><strong>陈建<small>CHEN JIAN</small></strong></a>
+        <nav aria-label="主导航">
+          <a class="" href="index.html">首页</a>
+          <a class="" href="about.html">关于</a>
+          <a class="" href="internships.html">实习</a>
+          <a class="" href="work.html" aria-current="location">作品</a>
+          <a class="" href="campus.html">荣誉</a>
+        </nav>
+        <a class="pill contactlink" href="contact.html">联系我</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="career" class="screen case">
+        <div class="inner content">
+          <a class="back" href="work.html">作品目录</a>
+          <div class="case-lead">
+            <figure>
+              <img src="assets/career.webp" alt="职业规划与人岗匹配概念配图" srcset="assets/career-640.webp 640w, assets/career.webp 1536w" sizes="(max-width: 720px) 90vw, 42vw" width="1536" height="1024" decoding="async">
+              <figcaption>场景概念图　/　RAG 检索</figcaption>
+            </figure>
+            <div class="case-copy">
+              <small class="eyeline">实习实践　/　2025.12 — 2026.03</small>
+              <h1 class="page-title">一份简历，<br>怎样找到合适的岗位？</h1>
+              <p class="role">明杉科技 · 后端开发</p>
+              <p>我用 Qwen-Agent 搭建职业规划系统后端，把一份 PDF 或 Word 简历转成可核对的技能与证书，再从一万条岗位描述里检索候选岗位，生成匹配分析与规划报告。</p>
+              <div class="chips">
+                <span>Qwen-Agent</span>
+                <span>本地 RAG</span>
+                <span>JSON</span>
+              </div>
+            </div>
+          </div>
+          <div class="measurement">
+            <div>
+              <small>项目结果</small>
+              <p>三项指标分别衡量检索、提取与匹配；匹配环节的项目基线为 80%。</p>
+            </div>
+            <div class="meters">
+              <div>
+                <b>≥95%</b>
+                <small>岗位检索 Top-5 召回率</small>
+              </div>
+              <div>
+                <b>≥92%</b>
+                <small>关键信息提取准确率</small>
+              </div>
+              <div>
+                <b>≥85%</b>
+                <small>关键技能匹配准确率</small>
+              </div>
+            </div>
+          </div>
+          <div class="subhead">
+            <h3>工作流程</h3>
+          </div>
+          <div class="process">
+            <article>
+              <small>01</small>
+              <h4>解析简历</h4>
+              <p>通过示例和 JSON 约束提取六项核心特征。</p>
+            </article>
+            <article>
+              <small>02</small>
+              <h4>检索岗位</h4>
+              <p>对岗位描述分块、向量化，召回候选岗位。</p>
+            </article>
+            <article>
+              <small>03</small>
+              <h4>匹配评分</h4>
+              <p>独立实现基础、技能、素养、潜力四维评分。</p>
+            </article>
+            <article>
+              <small>04</small>
+              <h4>生成报告</h4>
+              <p>组合匹配结果，生成职业规划报告。</p>
+            </article>
+          </div>
+          <div class="subhead">
+            <h3>实现手记</h3>
+          </div>
+          <div class="notes-grid">
+            <article>
+              <h4>把长文本拆成可检索的线索</h4>
+              <p>一条岗位描述往往同时写着职责、技能和任职要求。我针对 10,000 条非结构化描述构建本地知识库，为后续匹配提供具体的岗位材料。</p>
+            </article>
+            <article>
+              <h4>把三个误差分开看</h4>
+              <p>候选岗位能否被找到、简历特征是否提对、关键技能是否匹配，是三件不同的事。分开观察指标，才能看出需要改进检索、提示词还是评分逻辑。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
