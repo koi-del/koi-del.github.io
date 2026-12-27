@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="assets/site.css">
     <meta name="description" content="第一站把简历和岗位配起来，第二站跟着一段租房对话，走到画像、回复和待办。">
     <script src="assets/interactions.js" defer></script>
+    <script src="assets/background-music.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -21,7 +22,12 @@
           <a class="" href="work.html">作品</a>
           <a class="" href="campus.html">荣誉</a>
         </nav>
-        <a class="pill contactlink" href="contact.html">联系我</a>
+        <div class="header-actions">
+          <button class="music-toggle" type="button" aria-pressed="false" hidden>
+            <span class="music-icon" aria-hidden="true">♪</span> 背景音乐
+          </button>
+          <a class="pill contactlink" href="contact.html">联系我</a>
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1">

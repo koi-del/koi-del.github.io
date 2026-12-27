@@ -1280,3 +1280,51 @@ main:focus { outline: none; }
   .note p { grid-area: summary; justify-self: start; }
   .note > small:last-child { grid-area: open; padding: 0; }
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.music-toggle[hidden] {
+  display: none;
+}
+
+.music-toggle:hover,
+.music-toggle[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #eef0e6;
+}
+
+.music-icon {
+  width: 1em;
+  text-align: center;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .music-toggle {
+    padding-inline: 9px;
+  }
+}

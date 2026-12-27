@@ -7,6 +7,7 @@
     <title>RK3588 疲劳驾驶检测 · 陈建的作品集</title>
     <link rel="stylesheet" href="assets/site.css">
     <meta name="description" content="车内光线变化时，单帧检测结果会跳动。我负责 RK3588 上的本地后端，把连续帧判断、预警日志和前端通知接在一起，让业务层能够决定何时发出提醒。">
+    <script src="assets/background-music.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -20,7 +21,12 @@
           <a class="" href="work.html" aria-current="location">作品</a>
           <a class="" href="campus.html">荣誉</a>
         </nav>
-        <a class="pill contactlink" href="contact.html">联系我</a>
+        <div class="header-actions">
+          <button class="music-toggle" type="button" aria-pressed="false" hidden>
+            <span class="music-icon" aria-hidden="true">♪</span> 背景音乐
+          </button>
+          <a class="pill contactlink" href="contact.html">联系我</a>
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1">
